@@ -1,7 +1,7 @@
 # Development plan
 The development plan currently has 2 phases.
 
-# Phase 1 - Planned to 1/3/22
+# Phase 1
 This phase contains both infra and app logic developments that are mandatory for the Operator capabilities.
 Here are the steps arranged by priority:
 1. Basic Operator manager to spin up a single cluster - Done
