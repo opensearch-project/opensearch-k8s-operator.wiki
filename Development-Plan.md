@@ -14,6 +14,6 @@ Here are the steps arranged by priority:
 8. Scaler service
 9. Cluster resources service
 
-# Phase 2 Planned to TBD
+# Phase 2
 1. Advanced allocation strategies
 2. Automatic scaler
