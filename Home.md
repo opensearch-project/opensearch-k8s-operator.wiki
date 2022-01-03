@@ -1,0 +1,34 @@
+# About
+The k8s OpenSearch Operator is composed of multiple entities, all deployed on kubernetes, allowing for automating the deployment, provisioning, management, and orchestration of OpenSearch clusters.
+
+# The operator entities are divided into the following categories:
+- Operator manager
+- Long running services
+- On demand operators
+
+# The operator manager responsibilities
+1. Load and maintains the long running services according to the installation config. 
+2. Listen to API requests for operations need to be done on both cluster/s and kubernetes.
+3. Provide status from operations executed by it.  
+
+# Long running services
+1. Initiated by the operator manager and will remain up as long the operator is up. 
+2. Responsible for executing its logic every scheduling threshold.
+3. Update its status to be used by the operator manager.
+
+# On demand operators
+1. Initiated by the operator manager upon request.
+2. Executing its logic one time, if the logic should be async, this will be reflected on its status.
+3. At the end of the operation the operator manager will stop the service.  
+
+Most interactions with the operator will be performed through the operator manager.
+This can be done in 2 ways:
+1. Updating its yaml files and CRD. 
+2. Sending API request.
+
+- On both cases the operator manager will trigger an on demands operator/s according to the desired command.
+Once triggered the on demand operators will communicate with the OpenSearch clusters through the OpenSearch Gateway using OpenSearch REST API, and will communicate with kubernetes through k8s APIs, modifying resources files as needed.
+
+
+
+
