@@ -1,4 +1,4 @@
-# About
+# K8s Operator
 The k8s OpenSearch Operator is composed of multiple entities, all deployed on kubernetes, allowing for automating the deployment, provisioning, management, and orchestration of OpenSearch clusters.
 
 # The operator entities are divided into the following categories:
