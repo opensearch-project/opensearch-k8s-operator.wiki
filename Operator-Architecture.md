@@ -1,1 +1,1 @@
-![Operator Architecture](https://github.com/Opster/opensearch-k8s-operator/blob/main/K8sOp.png)
+![Operator Architecture](https://github.com/Opster/opensearch-k8s-operator/blob/main/K8sOperator.png)
