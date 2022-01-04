@@ -3,7 +3,7 @@ The k8s OpenSearch Operator is composed of multiple entities, all deployed on ku
 
 # The operator entities are divided into the following categories:
 - Operator manager
-- Long running services
+- Long living services
 - Operators (Controllers)
 - On demand workers services
 
