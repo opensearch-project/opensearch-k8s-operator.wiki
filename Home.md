@@ -4,7 +4,7 @@ The k8s OpenSearch Operator is composed of multiple entities, all deployed on ku
 # The operator entities are divided into the following categories:
 - Operator manager
 - Long running services
-- On demand operators
+- Operators (Controller)
 - On demand workers services
 
 # The operator manager responsibilities
@@ -17,13 +17,13 @@ The k8s OpenSearch Operator is composed of multiple entities, all deployed on ku
 2. Responsible for executing its logic every scheduling threshold.
 3. Update its status to be used by the operator manager.
 
-# On demand operators
+# Operators (controller)
 1. Initiated by the operator manager upon request.
 2. Loading a worker service for executing app logic.
 3. At the end of the operation the operator manager will stop the operator.  
 
 # On demand worker service
-1. Initiated by the on demand operator.
+1. Initiated by the operator (controller).
 2. Executes its operation and update the CRD related to it. 
 
 Most interactions with the operator will be performed through the operator manager.
