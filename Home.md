@@ -18,21 +18,24 @@ The k8s OpenSearch Operator is composed of multiple entities, all deployed on ku
 3. Update its status to be used by the operator manager.
 
 # Operators (controllers)
-1. Initiated by the operator manager upon request.
-2. Loading a worker service for executing app logic.
-3. At the end of the operation the operator manager will stop the operator.  
+1. Initiated by the operator manager according to the configuration.
+2. Watch it's CRD type for changes.
+3. Loading a worker service for executing app logic.
+4. Update its status to be used by the operator manager.
 
 # On demand worker service
 1. Initiated by the operator (controller).
-2. Executes its operation and update the CRD related to it. 
+2. Executes its operation and update the status to be used by the operator (controller). 
 
 Most interactions with the operator will be performed through the operator manager.
 This can be done in 2 ways:
 1. Updating its yaml files and CRD. 
 2. Sending API request.
 
-- On both cases the operator manager will trigger an on demands operator/s according to the desired command.
-Once triggered the on demand operators will communicate with the OpenSearch clusters through the OpenSearch Gateway using OpenSearch REST API, and will communicate with kubernetes through k8s APIs, modifying resources files as needed.
+- On both cases the flow will be as follow:
+1. The Operator manager will create/update the operator (controller) CRD.
+2. The Operator (controller) is watching the CRD for changes; if a change was made to the CRD that requires actions to be taken by its worker, it will load a worker to run the app login. Once triggered, the on demand service will communicate with the OpenSearch clusters through the OpenSearch Gateway using OpenSearch REST API
+3. On successful worker logic execution, the Operator (controller) will communicate with kubernetes through k8s APIs, modifying resources files as needed.
 
 
 
