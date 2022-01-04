@@ -17,7 +17,7 @@ The k8s OpenSearch Operator is composed of multiple entities, all deployed on ku
 2. Responsible for executing its logic every scheduling threshold.
 3. Update its status to be used by the operator manager.
 
-# Operators (controller)
+# Operators (controllers)
 1. Initiated by the operator manager upon request.
 2. Loading a worker service for executing app logic.
 3. At the end of the operation the operator manager will stop the operator.  
